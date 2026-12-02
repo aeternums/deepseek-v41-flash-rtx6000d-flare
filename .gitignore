@@ -1,0 +1,8 @@
+.env
+.venv/
+work/
+runs/
+__pycache__/
+*.pyc
+*.pem
+*signing-key*

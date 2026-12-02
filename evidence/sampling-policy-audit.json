@@ -1,0 +1,92 @@
+{
+  "defaults": {
+    "seed": 0,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "top_k": -1
+  },
+  "ranges": {
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "repetition_penalty": {
+      "min": 1.0,
+      "max": 1.100000023841858
+    },
+    "presence_penalty": null,
+    "frequency_penalty": null
+  },
+  "cases": [
+    {
+      "case": "gsm8k",
+      "requested": {
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "preserved": false
+    },
+    {
+      "case": "code",
+      "requested": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "preserved": true
+    },
+    {
+      "case": "top_p",
+      "requested": {
+        "temperature": 0.2,
+        "top_p": 0.9
+      },
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "preserved": false
+    },
+    {
+      "case": "top_k_min_p",
+      "requested": {
+        "temperature": 0.2,
+        "top_k": 20,
+        "min_p": 0.1
+      },
+      "effective": {
+        "temperature": 1.0,
+        "top_k": -1,
+        "min_p": 0.0
+      },
+      "preserved": false
+    },
+    {
+      "case": "penalties",
+      "requested": {
+        "temperature": 0.2,
+        "presence_penalty": 0.2,
+        "frequency_penalty": 0.2
+      },
+      "effective": {
+        "temperature": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0
+      },
+      "preserved": false
+    }
+  ],
+  "evidence": "models.json plus runtime server/request.rs sampling_number/top_k clamp path",
+  "limitation": "This audits the declared frontend policy, not arbitrary sampler numerical correctness."
+}

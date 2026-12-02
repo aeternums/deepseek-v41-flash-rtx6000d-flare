@@ -1,0 +1,10 @@
+{
+  "label": "flare-alpha1",
+  "n": 1319,
+  "accuracy": 0.9696739954510993,
+  "correct": 1279,
+  "completion_tokens": 214636,
+  "truncated": 0,
+  "seconds": 232.80584335327148,
+  "reasoning_effort": ""
+}

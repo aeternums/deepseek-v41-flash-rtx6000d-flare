@@ -1,0 +1,19 @@
+{
+  "arithmetic_correct": 16,
+  "tool": true,
+  "four_highres_images": true,
+  "images_usage": {
+    "prompt_tokens": 3997,
+    "completion_tokens": 2,
+    "total_tokens": 3999,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "multimodal_tokens": {
+        "image": 3844
+      }
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  }
+}

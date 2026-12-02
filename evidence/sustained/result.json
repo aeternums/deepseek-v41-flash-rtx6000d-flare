@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "offered_requests": 180,
+  "interval_seconds": 1.0,
+  "successful_requests": 180,
+  "failed_requests": 0,
+  "long": {
+    "prompt_tokens": 1035059,
+    "completion_tokens": 4096,
+    "cached_tokens": 1,
+    "retrieval_match": true,
+    "ttft": 173.23594714498904,
+    "first": 173.25210276799044,
+    "last": 196.5330646569928,
+    "decode_tps": 175.8947941895145
+  },
+  "arrival_lag_max": 0.00048775700270198286,
+  "wall_seconds": 196.5330646569928,
+  "metrics_samples": 40,
+  "max_waiting": 0,
+  "preemptions": null,
+  "metrics_backend": "Flare JSON active/pending",
+  "response_p50": 4.336673561992939,
+  "response_p95": 4.7514160810096655,
+  "ttft_p50": 0.6246925510058645,
+  "ttft_p95": 0.8650259090063628,
+  "decode_tps_p50": 138.86085589942542,
+  "output_tokens": 92160,
+  "completed_before_long_first": 158
+}

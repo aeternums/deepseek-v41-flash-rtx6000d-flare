@@ -1,0 +1,20 @@
+{
+  "images": 4,
+  "width": 2048,
+  "height": 2048,
+  "correct": true,
+  "usage": {
+    "prompt_tokens": 3997,
+    "completion_tokens": 2,
+    "total_tokens": 3999,
+    "prompt_tokens_details": {
+      "cached_tokens": 3995,
+      "multimodal_tokens": {
+        "image": 3844
+      }
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  }
+}

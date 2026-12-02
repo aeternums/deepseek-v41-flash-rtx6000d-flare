@@ -1,0 +1,433 @@
+{
+  "core": {
+    "signatures_verified": false,
+    "metadata": "unverified",
+    "format": "payload",
+    "format_version": 2,
+    "path": "/build/core-cache/models/checkpoint/gb202-tp4-202612012113/model.safetensors",
+    "frontend_settings": null,
+    "publisher": {
+      "namespace": "local-development",
+      "official_source": "local-development",
+      "development": true
+    }
+  },
+  "preparation": {
+    "version": 1,
+    "recipe": "deepseek41",
+    "source_identity": "a68fb9becbe0b01ca924e9ed6ceb7c2f8a6b2069841a85ed1731e3c43af0d844",
+    "checkpoint_repository": "/checkpoint",
+    "checkpoint_revision": "",
+    "local_checkpoint": true,
+    "reproduction_args": [
+      "ignition",
+      "export",
+      "checkpoint",
+      "--gpus",
+      "0-3",
+      "--max-concurrency",
+      "16",
+      "--prefill-chunk-size",
+      "4096",
+      "--mtp-draft-tokens",
+      "7",
+      "--speculative-token-capacity",
+      "128",
+      "--speculative-graph-budget",
+      "64",
+      "--image-concurrency",
+      "4",
+      "--expert-scale-compression",
+      "csf",
+      "--draft-head-quantization",
+      "nvfp4",
+      "--markov-head-quantization",
+      "fp8",
+      "--mla-compute-mode",
+      "bf16",
+      "--vocabulary-parallel-sampling",
+      "--autotune-effort",
+      "off"
+    ],
+    "parameters": [
+      {
+        "key": "autotune_effort",
+        "scope": "deployment",
+        "value": "off"
+      },
+      {
+        "key": "compiled_forwards",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "expert_scale_compression",
+        "scope": "target_weight",
+        "value": "csf"
+      },
+      {
+        "key": "image_concurrency",
+        "scope": "deployment",
+        "value": 4
+      },
+      {
+        "key": "lock_gpu_clocks",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "max_concurrency",
+        "scope": "deployment",
+        "value": 16
+      },
+      {
+        "key": "mla_compute_mode",
+        "scope": "combine",
+        "value": "bf16"
+      },
+      {
+        "key": "native_dense_activations",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "prefill_chunk",
+        "scope": "deployment",
+        "value": 4096
+      },
+      {
+        "key": "prompt_logprobs",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "reserve_bytes",
+        "scope": "deployment",
+        "value": 2147483648
+      },
+      {
+        "key": "roce_chain",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "roce_ring",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "row_shard_attention",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "row_shard_prefill",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "speculation.adaptive",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "speculation.draft_head_quantization",
+        "scope": "draft_weight",
+        "value": "nvfp4"
+      },
+      {
+        "key": "speculation.draft_prefix_selection",
+        "scope": "deployment",
+        "value": "gpu"
+      },
+      {
+        "key": "speculation.draft_tokens",
+        "scope": "deployment",
+        "value": 7
+      },
+      {
+        "key": "speculation.graph_budget",
+        "scope": "deployment",
+        "value": 64
+      },
+      {
+        "key": "speculation.has_draft",
+        "scope": "draft_weight",
+        "value": true
+      },
+      {
+        "key": "speculation.markov_head_quantization",
+        "scope": "draft_weight",
+        "value": "fp8"
+      },
+      {
+        "key": "speculation.mtp_only",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "speculation.packed_verification",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "speculation.token_capacity",
+        "scope": "deployment",
+        "value": 128
+      },
+      {
+        "key": "speculation.vocabulary_parallel_sampling",
+        "scope": "combine",
+        "value": true
+      },
+      {
+        "key": "stream_overlap",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "tensor_parallel",
+        "scope": "deployment",
+        "value": 4
+      }
+    ]
+  },
+  "rebuild": null,
+  "model": {
+    "model_id": "checkpoint",
+    "identity": "checkpoint",
+    "hardware": "gb202",
+    "max_sequence_tokens": 1048576,
+    "prefill_chunk_size": 4096,
+    "max_active": 16,
+    "vocabulary": 129280
+  },
+  "deployments": [
+    {
+      "id": "gb202-tp4",
+      "preparation": {
+        "version": 1,
+        "recipe": "deepseek41",
+        "source_identity": "a68fb9becbe0b01ca924e9ed6ceb7c2f8a6b2069841a85ed1731e3c43af0d844",
+        "checkpoint_repository": "/checkpoint",
+        "checkpoint_revision": "",
+        "local_checkpoint": true,
+        "reproduction_args": [
+          "ignition",
+          "export",
+          "checkpoint",
+          "--gpus",
+          "0-3",
+          "--max-concurrency",
+          "16",
+          "--prefill-chunk-size",
+          "4096",
+          "--mtp-draft-tokens",
+          "7",
+          "--speculative-token-capacity",
+          "128",
+          "--speculative-graph-budget",
+          "64",
+          "--image-concurrency",
+          "4",
+          "--expert-scale-compression",
+          "csf",
+          "--draft-head-quantization",
+          "nvfp4",
+          "--markov-head-quantization",
+          "fp8",
+          "--mla-compute-mode",
+          "bf16",
+          "--vocabulary-parallel-sampling",
+          "--autotune-effort",
+          "off"
+        ],
+        "parameters": [
+          {
+            "key": "autotune_effort",
+            "scope": "deployment",
+            "value": "off"
+          },
+          {
+            "key": "compiled_forwards",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "expert_scale_compression",
+            "scope": "target_weight",
+            "value": "csf"
+          },
+          {
+            "key": "image_concurrency",
+            "scope": "deployment",
+            "value": 4
+          },
+          {
+            "key": "lock_gpu_clocks",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "max_concurrency",
+            "scope": "deployment",
+            "value": 16
+          },
+          {
+            "key": "mla_compute_mode",
+            "scope": "combine",
+            "value": "bf16"
+          },
+          {
+            "key": "native_dense_activations",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "prefill_chunk",
+            "scope": "deployment",
+            "value": 4096
+          },
+          {
+            "key": "prompt_logprobs",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "reserve_bytes",
+            "scope": "deployment",
+            "value": 2147483648
+          },
+          {
+            "key": "roce_chain",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "roce_ring",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "row_shard_attention",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "row_shard_prefill",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "speculation.adaptive",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "speculation.draft_head_quantization",
+            "scope": "draft_weight",
+            "value": "nvfp4"
+          },
+          {
+            "key": "speculation.draft_prefix_selection",
+            "scope": "deployment",
+            "value": "gpu"
+          },
+          {
+            "key": "speculation.draft_tokens",
+            "scope": "deployment",
+            "value": 7
+          },
+          {
+            "key": "speculation.graph_budget",
+            "scope": "deployment",
+            "value": 64
+          },
+          {
+            "key": "speculation.has_draft",
+            "scope": "draft_weight",
+            "value": true
+          },
+          {
+            "key": "speculation.markov_head_quantization",
+            "scope": "draft_weight",
+            "value": "fp8"
+          },
+          {
+            "key": "speculation.mtp_only",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "speculation.packed_verification",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "speculation.token_capacity",
+            "scope": "deployment",
+            "value": 128
+          },
+          {
+            "key": "speculation.vocabulary_parallel_sampling",
+            "scope": "combine",
+            "value": true
+          },
+          {
+            "key": "stream_overlap",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "tensor_parallel",
+            "scope": "deployment",
+            "value": 4
+          }
+        ]
+      },
+      "rebuild": null,
+      "frontend": null,
+      "vision": null,
+      "tensor_parallel": 4,
+      "architecture": [
+        12,
+        0
+      ],
+      "pages": 64,
+      "state_rows": 256,
+      "max_sequence_tokens": 1048576,
+      "prefill_chunk_size": 4096,
+      "max_active": 16,
+      "vocabulary": 129280,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "assets": [],
+  "payloads": 1,
+  "ranks": [
+    {
+      "rank": 0,
+      "deployment": "gb202-tp4"
+    },
+    {
+      "rank": 1,
+      "deployment": "gb202-tp4"
+    },
+    {
+      "rank": 2,
+      "deployment": "gb202-tp4"
+    },
+    {
+      "rank": 3,
+      "deployment": "gb202-tp4"
+    }
+  ],
+  "rank_count": 4,
+  "selected_tensor_parallel": null,
+  "selected_rank": null
+}

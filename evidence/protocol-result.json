@@ -1,0 +1,82 @@
+{
+  "base": "http://127.0.0.1:18021",
+  "model": "DeepSeek-V4.1-Flash",
+  "results": [
+    {
+      "case": "chinese_history",
+      "status": "passed",
+      "observed": {
+        "seconds": 0.06133449300250504,
+        "content": "杭州",
+        "usage": {
+          "prompt_tokens": 43,
+          "completion_tokens": 2,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "tool_roundtrip",
+      "status": "passed",
+      "observed": {
+        "first_seconds": 0.17077290300221648,
+        "second_seconds": 0.07391760499740485,
+        "tool_call_id": "call_d9184c562392d5e4b08ab4c22d1c9f72",
+        "final_content": "ECHO-36e3cbf78002",
+        "first_usage": {
+          "prompt_tokens": 283,
+          "completion_tokens": 46,
+          "total_tokens": 329,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "second_usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 11,
+          "total_tokens": 113,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "thinking_stream",
+      "status": "passed",
+      "observed": {
+        "first_reasoning_seconds": 0.04466296000464354,
+        "first_content_seconds": 0.15017356700263917,
+        "seconds": 0.15587918600067496,
+        "reasoning": "We need answer. Need calculate 17*19 = 323. They want careful then final integer. Need final only maybe. 17*(20-1)=340-17=323. Final.",
+        "content": "323",
+        "usage": {
+          "prompt_tokens": 44,
+          "completion_tokens": 44,
+          "total_tokens": 88,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41
+          }
+        },
+        "finishes": [
+          "stop"
+        ]
+      }
+    }
+  ]
+}

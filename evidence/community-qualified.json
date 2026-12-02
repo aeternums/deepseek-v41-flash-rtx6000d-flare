@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "same_method_as_baseline": true,
+  "cells": [
+    {
+      "concurrency": 1,
+      "tps": 369.5604200794301,
+      "client_tokens": 11086,
+      "server_tokens": 11086,
+      "acceptance": 0.5066867841711816,
+      "accepted_length": 2.9994587280108256
+    },
+    {
+      "concurrency": 8,
+      "tps": 1025.1637756954153,
+      "client_tokens": 30748,
+      "server_tokens": 30748,
+      "acceptance": 0.5368603642671292,
+      "accepted_length": 2.2793322734499206
+    },
+    {
+      "concurrency": 16,
+      "tps": 1559.8540753139648,
+      "client_tokens": 46768,
+      "server_tokens": 46768,
+      "acceptance": 0.6191991514187218,
+      "accepted_length": 2.3045355274518764
+    }
+  ]
+}

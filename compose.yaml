@@ -1,0 +1,73 @@
+name: ds41-flare
+services:
+  deepseek:
+    image: ghcr.io/local-inference-lab/flare@sha256:1815a176f05365b6495812662ed2a6c18e7befa5a90fa0cf5995b6e5b835f6aa
+    container_name: ds41-flare
+    user: "0:0"
+    entrypoint: ["/usr/local/bin/flare"]
+    command:
+      - run
+      - /cores/${CORE_FILE:?Run scripts/export.sh first}
+      - --publisher-keys
+      - /publisher.json
+      - --dangerously-approve-key
+      - ${PUBLISHER_FINGERPRINT:?Approve only your locally generated signing key}
+      - --dangerously-accept-publisher
+      - local-development
+      - --trust-store
+      - /state/trust.toml
+      - --host
+      - 0.0.0.0
+      - --port
+      - "18136"
+      - --gpus
+      - 0,1,2,3
+      - --max-concurrency
+      - "16"
+      - --memory-limit=82G
+      - --kv-cache-limit
+      - memory
+      - --prefix-cache-memory
+      - 64G
+      - --embedding-table-storage
+      - ram
+      - --mtp-draft-tokens
+      - "7"
+      - --mtp-adaptive-verification
+      - --mtp-max-verification-token-budget
+      - "128"
+      - --mtp-adaptive-verification-alpha
+      - "1.0"
+      - --scheduler-policy
+      - balanced
+      - --served-model-name
+      - DeepSeek-V4.1-Flash-1017
+    init: true
+    restart: unless-stopped
+    cpuset: 0-31
+    mem_limit: 350g
+    memswap_limit: 350g
+    shm_size: 16g
+    security_opt: ["seccomp=unconfined"]
+    ulimits:
+      memlock:
+        soft: 274877906944
+        hard: 274877906944
+    environment:
+      NVIDIA_VISIBLE_DEVICES: 0,1,2,3
+      CUDA_VISIBLE_DEVICES: 0,1,2,3
+    volumes:
+      - ./work/core-cache:/cores:ro
+      - ./work/development-publisher.json:/publisher.json:ro
+      - ./work/state:/state
+    ports: ["127.0.0.1:18020:18136"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: [gpu]
+    logging:
+      driver: json-file
+      options: {max-size: 20m, max-file: "2"}

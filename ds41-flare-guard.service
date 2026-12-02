@@ -1,0 +1,14 @@
+[Unit]
+Description=Temperature and host-memory guard for the DS41 Flare recipe
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ds41-flare
+ExecStart=/usr/bin/python3 /opt/ds41-flare/scripts/guard.py
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target
